@@ -64,6 +64,7 @@ class StorePollRequest extends FormRequest
             'ends_at' => ['nullable', 'date'],
             'shuffle_options' => ['boolean'],
             'questions' => ['required', 'array', 'min:1'],
+            'questions.*.id' => ['nullable', 'integer'],
             'questions.*.type' => ['required', Rule::in(Question::TYPES)],
             'questions.*.text' => ['required', 'string', 'min:3', 'max:255'],
             'questions.*.is_required' => ['boolean'],
@@ -71,6 +72,7 @@ class StorePollRequest extends FormRequest
             'questions.*.max_choices' => ['nullable', 'integer', 'min:1', 'max:6'],
             'questions.*.scale_max' => ['nullable', 'integer', Rule::in([5, 10])],
             'questions.*.options' => ['nullable', 'array'],
+            'questions.*.options.*.id' => ['nullable', 'integer'],
             'questions.*.options.*.text' => ['required', 'string', 'min:1', 'max:128'],
         ];
     }
