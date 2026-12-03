@@ -1,0 +1,29 @@
+meta {
+  name: Get Poll Stats (200)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/polls/{{pollId}}/stats
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("Matches fixed JSON stats schema", function() {
+    const body = res.getBody();
+    expect(body).to.have.property("poll");
+    expect(body.poll).to.have.all.keys("id", "title", "status", "responses_count");
+    expect(body).to.have.property("questions");
+    expect(body.questions).to.be.an("array");
+  });
+}

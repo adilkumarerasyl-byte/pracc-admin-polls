@@ -1,0 +1,21 @@
+meta {
+  name: Get Poll Stats - Not Found (404)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/polls/999999/stats
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+tests {
+  test("Status is 404 for nonexistent or deleted poll", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+}
