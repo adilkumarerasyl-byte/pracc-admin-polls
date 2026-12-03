@@ -7,13 +7,17 @@ use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\Poll;
 use App\Models\PollResponse;
+use App\Models\Question;
+use App\Models\QuestionOption;
 use App\Models\ShortLink;
+use App\Observers\AuditableObserver;
 use App\Policies\ApiTokenPolicy;
 use App\Policies\AuditLogPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\PollPolicy;
 use App\Policies\PollResponsePolicy;
 use App\Policies\ShortLinkPolicy;
+use App\Services\AuditService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -25,13 +29,21 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->singleton(AuditService::class);
     }
 
     public function boot(): void
     {
         Paginator::defaultView('vendor.pagination.default');
         Paginator::defaultSimpleView('vendor.pagination.default');
+
+        Category::observe(AuditableObserver::class);
+        Poll::observe(AuditableObserver::class);
+        Question::observe(AuditableObserver::class);
+        QuestionOption::observe(AuditableObserver::class);
+        ShortLink::observe(AuditableObserver::class);
+        PollResponse::observe(AuditableObserver::class);
+        ApiToken::observe(AuditableObserver::class);
 
         Gate::policy(Category::class, CategoryPolicy::class);
         Gate::policy(Poll::class, PollPolicy::class);
