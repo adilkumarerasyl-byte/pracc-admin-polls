@@ -9,3 +9,9 @@ get {
   body: none
   auth: none
 }
+
+tests {
+  test("Status is 200 for active short link", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

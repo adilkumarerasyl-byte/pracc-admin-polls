@@ -5,3 +5,15 @@ meta {
 auth {
   mode: none
 }
+
+script:pre-request {
+  if (!bru.getEnvVar("baseUrl") && !bru.getVar("baseUrl")) {
+    bru.setVar("baseUrl", "http://127.0.0.1:8000");
+  }
+  if (!bru.getEnvVar("pollId") && !bru.getVar("pollId")) {
+    bru.setVar("pollId", "1");
+  }
+  if (!bru.getEnvVar("shortCode") && !bru.getVar("shortCode")) {
+    bru.setVar("shortCode", "mgqjrggns");
+  }
+}
