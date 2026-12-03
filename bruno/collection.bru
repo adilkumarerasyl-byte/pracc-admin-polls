@@ -16,4 +16,7 @@ script:pre-request {
   if (!bru.getEnvVar("shortCode") && !bru.getVar("shortCode")) {
     bru.setVar("shortCode", "mgqjrggns");
   }
+  if (!bru.getEnvVar("apiToken") && !bru.getVar("apiToken")) {
+    bru.setVar("apiToken", "ap_bruno_demo_420678");
+  }
 }
