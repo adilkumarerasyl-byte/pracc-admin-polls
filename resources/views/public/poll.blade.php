@@ -4,9 +4,12 @@
 
 @section('content')
 <div class="card">
-    <div class="help-text" style="margin-bottom: 6px;">Категория: {{ $poll->category?->title }}</div>
-    <h1 style="margin: 0 0 10px; font-size: 24px;">{{ $poll->title }}</h1>
-    <p style="margin: 0; color: #374151;">{{ $poll->description }}</p>
+    <div class="card-preview-head" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <span class="badge badge-info">{{ $poll->category?->title }}</span>
+        <span class="help-text" style="margin:0;">{{ $poll->questions->count() }} вопросов</span>
+    </div>
+    <h1 style="margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em;">{{ $poll->title }}</h1>
+    <p style="margin: 0; color: var(--text-secondary);">{{ $poll->description }}</p>
 </div>
 
 @if($errors->any())
@@ -86,8 +89,8 @@
         </div>
     @endforeach
 
-    <div style="margin-top: 16px;">
-        <button type="submit" class="btn btn-primary" id="submit-poll-btn">Завершить опрос</button>
+    <div style="margin-top: 20px;">
+        <button type="submit" class="btn btn-primary btn-pill" id="submit-poll-btn">Завершить опрос</button>
     </div>
 </form>
 @endsection

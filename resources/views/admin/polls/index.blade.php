@@ -4,9 +4,12 @@
 
 @section('content')
 <div class="page-header">
-    <h1>Опросы</h1>
+    <div>
+        <h1>Опросы</h1>
+        <p class="page-subtitle">Управление опросами, публикацией, короткими ссылками и статистикой.</p>
+    </div>
     @if(auth()->user()->isAdmin())
-        <a href="{{ route('admin.polls.create') }}" class="btn btn-primary">+ Создать опрос</a>
+        <a href="{{ route('admin.polls.create') }}" class="btn btn-primary btn-pill">+ Создать опрос</a>
     @endif
 </div>
 
